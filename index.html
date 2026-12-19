@@ -129,6 +129,7 @@
   if (!/^[A-Za-z0-9_\-]{1,30}$/.test(from)) from = "";
   function safe(u) { try { return new URL(u, location.href).protocol === "https:"; } catch (e) { return false; } }
   if (from) document.querySelectorAll("a[data-test]").forEach(function (a) { a.href = "test/?from=" + from; });
+  function sale(t, h) { document.getElementById("buyTitle").textContent = "전체본 4,410원"; document.getElementById("buyPrice").textContent = t; document.getElementById("heroBuy").textContent = h; }
   freeForm(document.getElementById("freeBox"), function () { return from; });
   fetch("links.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
     if (!window.BOOK_OPEN) d.stores = {};   // 12월 22일 08시 전에는 판매처를 열지 않는다
@@ -149,10 +150,13 @@
     var soon = document.getElementById("soon"), hb = document.getElementById("heroBuy"), single = Object.keys(NAMES).some(function (k) { return k !== "kmong" && d.stores && d.stores[k] && safe(d.stores[k]); });
     if (n) box.hidden = false;
     if (n) hb.className = "btn";
-    if (single) { soon.hidden = true; hb.textContent = "전체본 4,900원"; }
+    if (single) {
+      soon.hidden = true; hb.textContent = "전체본 4,900원";
+      if (window.BOOK_SALE && d.stores.upaper && safe(d.stores.upaper)) sale("1월 4일까지 유페이퍼에서 사실 때 가격이에요. 그 뒤에는 정가 4,900원입니다.", "전체본 4,410원 · 1월 4일까지");
+    }
     else if (n) { document.getElementById("buyTitle").textContent = "책+규칙 묶음 10,000원"; document.getElementById("buyPrice").textContent = "지금은 크몽에서 책과 규칙 파일을 묶어 10,000원에 팝니다."; soon.textContent = "책만 따로 사시려면 조금 기다려 주세요. 정가 4,900원이고, 판매처는 준비하고 있습니다."; hb.textContent = "책+규칙 묶음 10,000원"; }
     else if (m) { soon.textContent = "전체본 판매처는 준비하고 있습니다. 맛보기판은 지금 신청하실 수 있어요."; hb.textContent = "전체본은 준비 중"; }
-    else if (d.release) { soon.textContent = d.release + " 예정입니다. 그날 이 자리에 판매처 버튼이 생깁니다."; }
+    else if (d.release) { if (window.BOOK_SALE) sale("12월 22일부터 1월 4일까지 유페이퍼에서 사실 때 가격이에요. 그 뒤에는 정가 4,900원입니다.", "전체본 4,410원(1월 4일까지) · " + d.release); soon.textContent = d.release + " 예정입니다. 그날 이 자리에 판매처 버튼이 생깁니다."; }
   }).catch(function (e) { console.warn("links.json을 읽지 못했습니다", e); });
 })();
 </script>

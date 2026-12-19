@@ -6,6 +6,7 @@
   var root = new URL(".", document.currentScript.src).href;
   function isOpen() { return Date.now() >= Date.parse(OPEN); }
   window.BOOK_OPEN = isOpen();
+  window.BOOK_SALE = Date.now() < Date.parse("2027-01-05T00:00:00+09:00");   // 유페이퍼 오픈가 4,410원: 12월 22일~1월 4일
   window.freeForm = function (box, from) {
     var open = isOpen();
     box.innerHTML =
