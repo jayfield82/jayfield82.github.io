@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회사에서 내 일 스타일은? — 1분 성향 테스트 | 제이필드</title>
-<meta name="description" content="회의록·메일·엑셀 장면 8개, 정답 없는 1분 테스트. 내 일 스타일과 찰떡 동료, AI 쓸 때 조심할 것 딱 하나. 이름·연락처는 묻지 않습니다.">
+<meta name="description" content="회의록·메일·엑셀 장면 8개, 정답 없는 1분 테스트. 내 일 스타일과 찰떡 동료, AI 쓸 때 조심할 것 딱 하나. 테스트는 이름·연락처 없이 합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="회사에서 내 일 스타일은?">
 <meta property="og:description" content="장면 8개 · 1분 · 정답 없음 · 나 ○○래, 너는 뭐 나옴?">
@@ -96,6 +96,55 @@ p{margin:0 0 10px}
 .opt.skip{display:block;min-height:44px;padding:12px 4px;border:0;background:none;color:var(--mute);font-size:15px;font-weight:400;text-align:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .opt.skip::after{content:none}
 
+/* 12-19 누르는 곳 알아보게: 버튼과 선택지는 도톰한 칸 */
+.btn{position:relative;border-radius:12px;border:2px solid var(--terra);background:#fffaf0;color:var(--terra-d);font-weight:800;box-shadow:0 5px 0 var(--terra);margin-bottom:5px;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+.btn.primary{color:#fff;box-shadow:0 5px 0 #6f2a1b}
+.btn.ghost{border-color:#b98a6b;color:var(--ink);font-weight:700;box-shadow:0 4px 0 #b98a6b}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #6f2a1b}
+#startBtn,#startBtn2{font-size:19px;min-height:62px;padding-right:50px;text-align:left;padding-left:22px}
+#startBtn::after,#startBtn2::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-right:3px solid currentColor;border-top:3px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.ask .pick{font-family:var(--sans);font-size:16px;font-weight:800;color:var(--terra)}
+.wait{display:block;text-align:center;color:var(--ink);text-decoration:none;font-size:16px;padding:8px 0}
+.booklink{display:grid;grid-template-columns:58px 1fr 14px;gap:14px;align-items:center;margin:18px 0 10px;padding:12px 18px 12px 12px;color:var(--ink);text-decoration:none;border:2px solid #b98a6b;border-radius:12px;background:#fffaf0;box-shadow:0 4px 0 #b98a6b;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+.booklink::after{content:"";width:10px;height:10px;border-right:3px solid var(--terra);border-top:3px solid var(--terra);transform:rotate(45deg)}
+.booklink:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a6b}
+.booklink img,.bk img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:3px 4px 0 rgba(42,36,32,.22)}
+.booklink i{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.booklink b{display:block;font-size:17px;line-height:1.4;margin:1px 0 5px}
+.booklink u{color:var(--terra-d);font-weight:800;font-size:16px;text-decoration:none}
+.book{margin:26px -20px 30px;padding:24px 20px 22px;background:var(--paper-l);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+#freeBox{margin:26px 0 16px}
+.bk{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:center}
+.bk p{margin:0}.bl{font-size:14px;color:var(--mute)}.bt{font-size:23px;font-weight:800;line-height:1.32;padding:4px 0 8px}.bd{font-size:15px}
+.book .btn{display:block;width:100%;margin:14px 0 5px}
+.mailbox .btn,.mailok .btn,#buyLink.btn{font-size:19px;min-height:62px;padding-right:50px;text-align:left;padding-left:22px}
+.mailbox .btn::after,.mailok .btn::after,#buyLink.btn::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-right:3px solid currentColor;border-top:3px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+
+/* 무료판 이메일 신청 칸 */
+.mailbox{text-align:left;margin:0}
+.mailbox .ml{display:block;font-size:18px;font-weight:800;margin:0 0 10px}
+.mailbox input[type=email]{display:block;box-sizing:border-box;width:100%;min-height:56px;padding:12px 16px;font:inherit;font-size:18px;color:#1d1d1f;background:#fff;border:2px solid #6e5f50;border-radius:10px}
+.mailbox input::placeholder{color:#75695c}
+.mailbox input:focus-visible,.mailbox .btn:focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}
+.mailbox .ck{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;min-height:48px;margin-top:8px;font-size:16px;font-weight:700;cursor:pointer}
+.mailbox .ck input{width:26px;height:26px;margin:0;accent-color:#a8432f}
+.mailbox .mn{margin:0 0 4px 38px;font-size:14px;line-height:1.6;color:#5d5044}
+.mailbox .btn{display:block;width:100%;margin:16px 0 5px;font-family:inherit;cursor:pointer}
+.mailbox .btn:disabled{opacity:.6}
+.mailbox .me{margin:8px 0 0;font-size:16px;font-weight:700;color:#8e2413}.mailbox .me:empty{display:none}
+.mailok{text-align:left;outline:none}.mailok b{display:block;font-size:20px;line-height:1.45}.mailok p{white-space:pre-line;overflow-wrap:anywhere;margin:8px 0 0}
+.mailok .btn{display:block;margin:14px 0 5px}
+.mdirect{color:#8e3826;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.opts{gap:12px;border-top:0;padding-bottom:6px}
+.opt{grid-template-columns:34px 1fr 16px;gap:12px;align-items:center;padding:14px;border:2px solid #c98f73;border-radius:12px;background:#fffaf0;box-shadow:0 4px 0 #c98f73;-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s}
+.opt::after{content:"";width:9px;height:9px;border-right:3px solid var(--terra);border-top:3px solid var(--terra);transform:rotate(45deg)}
+.opt .no{width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-family:var(--sans);font-weight:800;font-size:16px;line-height:34px;text-align:center}
+.opt:active{background:var(--terra);color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #6f2a1b}
+.opt:active .no{background:#fff;color:var(--terra)}
+.opt.skip,.opt.skip:active{box-shadow:none;border:0;background:none;color:var(--mute);transform:none}
+@media(hover:hover){.opt:not(.skip):hover:not(:active){background:#fff;border-color:var(--terra);box-shadow:0 4px 0 var(--terra)}}
+.back{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
 /* ---------- 결과 화면 ---------- */
 #s-r{padding-top:18px}
 #cardImg{display:block;width:100%;height:auto;background:var(--paper);box-shadow:0 1px 0 rgba(42,36,32,.3),6px 7px 0 rgba(42,36,32,.13);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
@@ -145,14 +194,15 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
       <img id="fanL" alt="" width="1080" height="1920"><img id="fanR" alt="" width="1080" height="1920"><img id="sampleImg" alt="결과 카드 예시: 바로 묻는 소통왕" width="1080" height="1920">
     </figure>
   </div>
-  <p class="lead"><b>회의록·메일·엑셀 장면 8개.</b> “나라면?” 하고 고르면 1분이면 끝.<span class="serif">이름·연락처는 묻지 않아요.</span></p>
-  <button class="btn primary" id="startBtn2" type="button">바로 시작</button>
+  <p class="lead"><b>회의록·메일·엑셀 장면 8개.</b> “나라면?” 하고 고르면 1분이면 끝.<span class="serif">테스트는 이름·연락처 없이 해요.</span></p>
+  <button class="btn primary" id="startBtn2" type="button">테스트 시작하기</button>
+  <a class="booklink" id="bookLink" href="https://jayfield82.github.io/?from=test_start"><img src="../cover.jpg" alt="" width="562" height="900"><span><i>이 테스트를 만든 사람이 쓴 책</i><b>2027년의 일, 미리 해 봤습니다</b><u>책 소개 보기</u></span></a>
   <div class="sample">
     <p><b>끝나면 이런 카드를 받아요</b>내 일 스타일 + 찰떡 동료. 단톡에 “나 ○○래, 너는?” 던지고 우리 팀 유형 맞춰 보기.</p>
   </div>
   <p class="label">나올 수 있는 여섯 가지</p>
   <ul class="tlist" id="tlist" aria-label="나올 수 있는 유형 6가지"></ul>
-  <button class="btn primary" id="startBtn" type="button">나는 뭐 나올까? 시작</button>
+  <button class="btn primary" id="startBtn" type="button">내 유형 알아보기</button>
 </section>
 
 <!-- 2. 질문 -->
@@ -164,7 +214,7 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
   <p class="qtitle" id="qtitle"></p>
   <figure class="qpic"><img id="qpic" alt="" width="720" height="480"></figure>
   <p class="scene" id="qscene"></p>
-  <p class="ask">나라면? <span class="small">정답 없어요, 제일 나다운 걸로</span></p>
+  <p class="ask">나라면? <span class="small pick">하나를 눌러 주세요</span></p>
   <div class="opts" id="opts"></div>
 </section>
 
@@ -172,7 +222,7 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
 <section id="s-r" class="screen" hidden>
   <img id="cardImg" alt="" width="1080" height="1920">
   <div class="row2">
-    <button class="btn primary" id="shareBtn" type="button">친구에게 공유하기</button>
+    <button class="btn primary" id="shareBtn" type="button">이미지 공유하기</button>
     <button class="btn" id="saveBtn" type="button">이미지 저장</button>
   </div>
   <p class="shareline" id="shareLine"></p>
@@ -182,6 +232,14 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
   </div>
   <p class="small" id="saveHint">저장이 안 되면 카드를 꾹 눌러 “사진에 추가”(아이폰)·“이미지 저장”(안드로이드)을 고르세요.</p>
 
+  <div class="book">
+    <div class="bk"><img src="../cover.jpg" alt="『2027년의 일, 미리 해 봤습니다』 표지" width="562" height="900">
+      <div><p class="bl">이 테스트를 만든 사람이 쓴 책</p><p class="bt">2027년의 일,<br>미리 해 봤습니다</p><p class="bd">개발자 아닌 회사원이 AI와 일한 1년</p></div></div>
+    <div class="reads"><h3>내 유형은 무료판에서 이 두 편부터</h3><div id="reads"></div></div>
+    <div id="freeBox"></div>
+    <a class="wait" id="buyLink" href="#" rel="noopener">전체본 4,900원 · 12월 22일 출간</a>
+  </div>
+
   <div class="detail" id="tbox">
     <h2 id="tname" class="sr"></h2>
     <div class="more"><div><p class="lab">카드에 다 못 쓴 이야기</p><p id="tbody"></p></div><img id="tpic" alt="" width="1080" height="720"></div>
@@ -190,12 +248,7 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
     <div class="sec"><h3>AI 쓸 때<br>딱 하나</h3><div><p class="calm" id="tcare"></p><p class="case" id="tcase"></p><p class="small" style="margin:6px 0 0">팀원에게 전해도 좋아요</p></div></div>
   </div>
 
-  <div class="reads">
-    <h3>이 유형에게 맞는 무료판 장</h3>
-    <div id="reads"></div>
-  </div>
   <div class="stack" style="margin-top:16px">
-    <a class="btn primary" id="freeLink" href="#" rel="noopener">무료 맛보기판 · 12월 22일 공개</a>
     <button class="btn ghost" id="againBtn" type="button">처음부터 다시</button>
   </div>
 </section>
@@ -207,6 +260,7 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../free.js"></script>
 <script>
 (function () {
 "use strict";
@@ -350,7 +404,7 @@ function track(name, extra){
   try { window.gtag("event", name, p); } catch (e) {}
 }
 $("privacy").textContent = GA_ON
-  ? "이름·연락처·회사는 묻지 않아요. 고른 답은 기기 밖으로 보내지 않고, 방문 수, 들어온 통로, 결과 유형, 저장·공유·복사와 무료판 버튼을 눌렀는지를 보려고 통계 도구(구글 애널리틱스, 쿠키 사용 가능)를 씁니다."
+  ? "테스트는 이름·연락처·회사를 묻지 않아요. 이메일은 무료판을 신청하실 때만 받아요. 고른 답은 기기 밖으로 보내지 않고, 방문 수, 들어온 통로, 결과 유형, 저장·공유·복사와 책 관련 버튼을 눌렀는지를 보려고 통계 도구(구글 애널리틱스, 쿠키 사용 가능)를 씁니다."
   : "이름·연락처·회사는 묻지 않아요. 고른 답은 이 창 안에서만 쓰이고 저장도 전송도 하지 않아요.";
 
 /* ===== 점수 =====
@@ -437,7 +491,8 @@ function renderResult(){
     var kw = KW[n].split(" — "), tx = el("div","", kw[0]); tx.appendChild(el("span","", kw[1] || "")); d.appendChild(tx);
     r.appendChild(d);
   });
-  $("freeLink").href = CONFIG.introUrl + "?from=test_" + st.type + "#free";
+  freeForm($("freeBox"), function(){ return "test_" + st.type; });
+  $("buyLink").href = CONFIG.introUrl + "?from=test_" + st.type + "#buy";
   paintCard();
 }
 function paintCard(){
@@ -716,7 +771,8 @@ $("teamBtn").addEventListener("click", function(){
   track("team_copy", {type: st.type});
   copyText(teamText() + " " + testUrl()).then(function(){ toast("팀 단톡용 문구를 복사했어요"); }, function(){ toast("복사가 안 돼요. 이미지를 저장해 보내 주세요"); });
 });
-$("freeLink").addEventListener("click", function(){ track("click_free", {type: st.type}); });
+$("buyLink").addEventListener("click", function(){ track("click_buy", {type: st.type}); });
+$("bookLink").addEventListener("click", function(){ track("click_book"); });
 
 /* 카카오톡 안에서 연 화면은 파일 저장·공유창이 막히는 경우가 있어 안내를 덧붙인다 */
 if (/KAKAOTALK/i.test(navigator.userAgent)) {
@@ -758,10 +814,13 @@ window.__selftest = function(){
 };
 })();
 
-/* 무료판이 열리면(links.json에 주소가 들어오면) 버튼 글을 바꾼다 */
-if (location.protocol === "https:") fetch("../links.json").then(function (r) { return r.json(); }).then(function (d) {
+/* 무료판·판매처가 열리면(links.json에 주소가 들어오면) 안내 글이 버튼으로 바뀐다 */
+if (location.protocol === "https:") fetch("../links.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
   function ok(u) { try { return !!u && new URL(u, location.origin + "/").protocol === "https:"; } catch (e) { return false; } }
-  if (d.free && (ok(d.free.pdf) || ok(d.free.epub))) document.getElementById("freeLink").textContent = "무료판 받으러 가기";
+  if (!window.BOOK_OPEN) return;   // 12월 22일 08시 전에는 판매처를 열지 않는다
+  var sh = d.stores || {}, bl = document.getElementById("buyLink"), book = Object.keys(sh).some(function (k) { return k !== "kmong" && ok(sh[k]); });
+  if (book) { bl.textContent = "전체본 구매하기 · 4,900원"; bl.className = "btn"; }
+  else if (ok(sh.kmong)) { bl.textContent = "책+규칙 묶음 구매하기 · 10,000원"; bl.className = "btn"; }
 }).catch(function (e) { console.warn("links.json을 읽지 못했습니다", e); });
 </script>
 </body>
