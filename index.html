@@ -24,9 +24,9 @@
   <p class="sub">개발자 아닌 회사원이 AI와 일한 1년</p>
   <p class="promise">매일 되풀이하던 일 아홉 가지를 한곳에 모아 줄인 시간입니다. 모든 일이 이만큼 줄지는 않았고, 그대로인 일도 책에 적었습니다.</p>
   <div class="cta">
-    <a class="btn primary" id="heroTest" data-test href="test/?from=home">1분 성향 테스트 하기</a>
-    <a class="btn" id="heroFree" href="#free">무료 맛보기판 · 12월 22일 공개</a>
-    <a class="txt" id="heroBuy" href="#buy">전체본 4,900원 · 12월 22일 출간</a>
+    <a class="btn primary" id="heroTest" data-test href="test/?from=home">1분 성향 테스트 시작하기</a>
+    <a class="btn" id="heroFree" href="#free">무료 맛보기판 신청하기</a>
+    <a class="wait" id="heroBuy" href="#buy">전체본 4,900원 · 12월 22일 출간</a>
   </div>
 </header>
 
@@ -37,7 +37,7 @@
     <p>회의록·메일·엑셀 장면 8개에서 “나라면?” 하고 고르면 끝. 정답 없어요, AI 안 써 봐도 돼요.</p>
     <a class="quiz-pic" data-test href="test/?from=home"><img src="test-cards.webp" width="1000" height="720" alt="테스트 결과 카드 세 장: 꼼꼼 확인 장인, 바로 묻는 소통왕, 일단 GO 스피드러" loading="lazy"></a>
     <p class="say">“나 바로 묻는 소통왕래ㅋㅋ 너는?”</p>
-    <a class="btn quiz-btn" data-test href="test/?from=home">나는 뭐 나올까? 시작</a>
+    <a class="btn quiz-btn" data-test href="test/?from=home">내 유형 알아보기</a>
   </div>
 </section>
 
@@ -59,7 +59,7 @@
     <li><span>6-1</span>매일 하는 내려받기를 맡기다</li>
     <li><span>10-1</span>엑셀·카톡에 흩어진 일을 사이트 하나로</li>
   </ol>
-  <details><summary>전체 목차 보기</summary>
+  <details><summary>전체 목차 펼쳐 보기</summary>
   <ol class="toc">
     <li><span>프롤로그</span>맡긴 뒤에 나는 무엇을 하는 사람인가</li>
     <li><span>1-1</span>AI는 의견, 결정은 사람</li>
@@ -82,19 +82,18 @@
 
 <section id="free" class="band">
   <h2>무료 맛보기판</h2>
-  <p id="freeSoon" class="soon">12월 22일에 이 자리에서 열립니다. 가입도 이메일도 없이 PDF·EPUB으로 받으실 수 있어요.</p>
-  <div id="freeBtns" class="stores" hidden></div>
+  <div id="freeBox"><p>PDF와 EPUB을 메일로 보내 드려요.</p></div>
   <div class="vs">
     <div><img src="cover-free.jpg" alt="무료 맛보기판 표지" loading="lazy"><b>무료 맛보기판</b><p>2027년의 일을 바꿀 흐름 열 가지와, 제가 겪은 일의 첫 장면까지.</p></div>
     <div><img src="cover.jpg" alt="전체본 표지" loading="lazy"><b>전체본</b><p>그 장면이 어떻게 풀렸는지. 막힌 곳과 고친 방법, 따라 하기와 체크리스트까지 모두 13장.</p></div>
   </div>
-  <p>처음부터 다 읽지 않으셔도 됩니다. <a data-test href="test/?from=home">1분 테스트</a>를 하면 내 스타일에 맞는 두 편을 골라 드려요. <span id="readWhen">12월 22일에 무료판이 열리면</span> 그 두 편부터 보세요.</p>
+  <p>처음부터 다 읽지 않으셔도 됩니다. <a data-test href="test/?from=home">1분 테스트</a>를 하면 내 스타일에 맞는 두 편을 골라 드려요. 무료판을 받으시면 그 두 편부터 보세요.</p>
   <p class="note">자유롭게 공유하세요 (CC BY-NC-ND 4.0: 출처를 밝히고, 고치지 않고, 판매하지 않는 조건).</p>
 </section>
 
 <section id="buy">
-  <h2>전체본 4,900원</h2>
-  <p>정가 4,900원입니다. 할인은 판매처마다 다를 수 있습니다.</p>
+  <h2 id="buyTitle">전체본 4,900원</h2>
+  <p id="buyPrice">정가 4,900원입니다. 할인은 판매처마다 다를 수 있습니다.</p>
   <div id="stores" class="stores" hidden></div>
   <p id="soon" class="soon">12월 22일에 나옵니다. 그날 이 자리에 판매처 버튼이 생깁니다.</p>
 </section>
@@ -122,6 +121,7 @@
   <p class="small">&copy; 2026 제이필드</p>
 </footer>
 
+<script src="free.js"></script>
 <script>
 (function () {
   var NAMES = {upaper:"유페이퍼", kyobo:"교보문고", aladin:"알라딘", yes24:"예스24", ridi:"리디", kmong:"크몽", googleplay:"구글 플레이 북스"};
@@ -129,16 +129,11 @@
   if (!/^[A-Za-z0-9_\-]{1,30}$/.test(from)) from = "";
   function safe(u) { try { return new URL(u, location.href).protocol === "https:"; } catch (e) { return false; } }
   if (from) document.querySelectorAll("a[data-test]").forEach(function (a) { a.href = "test/?from=" + from; });
-  fetch("links.json").then(function (r) { return r.json(); }).then(function (d) {
-    var f = d.free || {}, fb = document.getElementById("freeBtns"), m = 0;
-    [["pdf","PDF로 받기"],["epub","EPUB으로 받기"]].forEach(function (p) {
-      if (!f[p[0]] || !safe(f[p[0]])) return;
-      var a = document.createElement("a");
-      a.className = "btn" + (m ? "" : " primary"); a.href = f[p[0]]; a.textContent = p[1]; a.setAttribute("download", "");
-      fb.appendChild(a); m++;
-    });
+  freeForm(document.getElementById("freeBox"), function () { return from; });
+  fetch("links.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
+    if (!window.BOOK_OPEN) d.stores = {};   // 12월 22일 08시 전에는 판매처를 열지 않는다
+    var m = window.BOOK_OPEN;
     if (m) {
-      fb.hidden = false; document.getElementById("freeSoon").hidden = true; document.getElementById("readWhen").textContent = "무료판에서는";
       var hf = document.getElementById("heroFree"), ht = document.getElementById("heroTest");
       hf.textContent = "무료 맛보기판 받기"; hf.className = "btn primary"; ht.className = "btn"; ht.parentNode.insertBefore(hf, ht);
     }
@@ -148,11 +143,16 @@
       if (!u || !safe(u)) return;
       if (from) { try { var x = new URL(u); x.searchParams.set("from", from); u = x.toString(); } catch (e) {} }
       var a = document.createElement("a");
-      a.className = "btn"; a.href = u; a.textContent = NAMES[k] + "에서 보기";
+      a.className = "btn"; a.href = u; a.textContent = k === "kmong" ? "크몽에서 책+규칙 묶음 보기 (10,000원)" : NAMES[k] + "에서 보기";
       a.rel = "noopener"; box.appendChild(a); n++;
     });
-    if (n) { box.hidden = false; document.getElementById("soon").hidden = true; document.getElementById("heroBuy").textContent = "전체본 4,900원"; }
-    else if (d.release) { document.getElementById("soon").textContent = d.release + " 예정입니다. 그날 이 자리에 판매처 버튼이 생깁니다."; }
+    var soon = document.getElementById("soon"), hb = document.getElementById("heroBuy"), single = Object.keys(NAMES).some(function (k) { return k !== "kmong" && d.stores && d.stores[k] && safe(d.stores[k]); });
+    if (n) box.hidden = false;
+    if (n) hb.className = "btn";
+    if (single) { soon.hidden = true; hb.textContent = "전체본 4,900원"; }
+    else if (n) { document.getElementById("buyTitle").textContent = "책+규칙 묶음 10,000원"; document.getElementById("buyPrice").textContent = "지금은 크몽에서 책과 규칙 파일을 묶어 10,000원에 팝니다."; soon.textContent = "책만 따로 사시려면 조금 기다려 주세요. 정가 4,900원이고, 판매처는 준비하고 있습니다."; hb.textContent = "책+규칙 묶음 10,000원"; }
+    else if (m) { soon.textContent = "전체본 판매처는 준비하고 있습니다. 맛보기판은 지금 신청하실 수 있어요."; hb.textContent = "전체본은 준비 중"; }
+    else if (d.release) { soon.textContent = d.release + " 예정입니다. 그날 이 자리에 판매처 버튼이 생깁니다."; }
   }).catch(function (e) { console.warn("links.json을 읽지 못했습니다", e); });
 })();
 </script>

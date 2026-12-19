@@ -1,7 +1,11 @@
 {
   "release": "12월 22일 출간",
+  "free": {
+    "pdf": "free/jayfield-2027-preview.pdf",
+    "epub": "free/jayfield-2027-preview.epub"
+  },
   "stores": {
-    "upaper": "",
+    "upaper": "https://jayfield82.upaper.kr/content/1236070",
     "kyobo": "",
     "aladin": "",
     "yes24": "",
