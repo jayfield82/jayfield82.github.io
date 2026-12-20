@@ -145,7 +145,7 @@
       if (from) { try { var x = new URL(u); x.searchParams.set("from", from); u = x.toString(); } catch (e) {} }
       var a = document.createElement("a");
       a.className = "btn"; a.href = u; a.textContent = k === "kmong" ? "크몽에서 책+규칙 묶음 보기 (10,000원)" : NAMES[k] + "에서 보기";
-      a.rel = "noopener"; box.appendChild(a); n++;
+      a.rel = "noopener"; a.addEventListener("click", function () { gtag("event", "buy_click", {store: k, src: from, transport_type: "beacon"}); }); box.appendChild(a); n++;
     });
     var soon = document.getElementById("soon"), hb = document.getElementById("heroBuy"), single = Object.keys(NAMES).some(function (k) { return k !== "kmong" && d.stores && d.stores[k] && safe(d.stores[k]); });
     if (n) box.hidden = false;
