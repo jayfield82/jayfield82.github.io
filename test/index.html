@@ -51,7 +51,7 @@ p{margin:0 0 10px}
 .cover h1{font-size:46px;line-height:1.08;margin:0 0 4px;font-weight:900;letter-spacing:-.035em}
 .cover .side{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
 .cover .side p{font-family:var(--serif);font-size:15px;line-height:1.55;margin:0;text-align:right;flex:none}
-.fan{position:relative;max-width:380px;margin:4px auto 0;height:356px;line-height:0}
+.fan{position:relative;margin:4px 0 0;height:356px;line-height:0}
 .fan img{position:absolute;top:18px;width:46%;height:auto;aspect-ratio:9/16;background:var(--paper);box-shadow:5px 7px 0 rgba(20,16,14,.35)}
 #fanL{left:2%;transform:rotate(-8deg);top:34px}
 #fanR{right:2%;transform:rotate(7deg);top:30px}
@@ -730,16 +730,13 @@ window.__ready.then(function(){
 function testUrl(){ return location.origin + location.pathname + "?from=share"; }
 function shareText(){ return TYPES[st.type].friend + " (1분 테스트)"; }
 function teamText(){ return "우리 팀 일 스타일 테스트 해 봐요! 저는 " + TYPES[st.type].name + " 나왔어요ㅋㅋ 다들 뭐 나오는지 올려 주세요 (1분, 정답 없음)"; }
-var INAPP = /KAKAOTALK|Instagram|FBAN|FBAV|Barcelona/i.test(navigator.userAgent);
 function copyText(t){
-  function modern(){ return (navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(t) : Promise.reject(); }
-  function old(){ return new Promise(function(res, rej){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  return new Promise(function(res, rej){
     var a = document.createElement("textarea"); a.value = t; a.style.position="fixed"; a.style.opacity="0";
     document.body.appendChild(a); a.select();
     try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } document.body.removeChild(a);
-  }); }
-  // 앱 안 화면은 새 복사 방식을 거절하는 일이 있어, 누른 순간에 옛 방식부터 쓴다
-  return INAPP ? old().catch(modern) : modern().catch(old);
+  });
 }
 $("saveBtn").addEventListener("click", function(){
   track("card_save", {type: st.type});
@@ -778,8 +775,8 @@ $("buyLink").addEventListener("click", function(){ track("click_buy", {type: st.
 $("bookLink").addEventListener("click", function(){ track("click_book"); });
 
 /* 카카오톡 안에서 연 화면은 파일 저장·공유창이 막히는 경우가 있어 안내를 덧붙인다 */
-if (INAPP) {
-  $("saveHint").textContent = (/KAKAOTALK/i.test(navigator.userAgent) ? "카카오톡" : "이 앱") + " 안에서는 저장·공유가 막힐 수 있어요. 카드를 꾹 눌러 저장하거나, 화면 모서리 메뉴에서 ‘다른 브라우저로 열기’를 고른 뒤 다시 해 주세요.";
+if (/KAKAOTALK/i.test(navigator.userAgent)) {
+  $("saveHint").textContent = "카카오톡 안에서는 저장·공유가 막힐 수 있어요. 카드를 꾹 눌러 저장하거나, 화면 모서리 메뉴에서 ‘다른 브라우저로 열기’를 고른 뒤 다시 해 주세요.";
 }
 
 /* ===== 이동 ===== */
