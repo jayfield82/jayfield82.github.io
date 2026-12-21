@@ -23,11 +23,13 @@
   <h1>8시간 걸리던 일이<br>2시간이 됐습니다</h1>
   <p class="sub">개발자 아닌 회사원이 AI와 일한 1년</p>
   <p class="promise">매일 되풀이하던 일 아홉 가지를 한곳에 모아 줄인 시간입니다. 모든 일이 이만큼 줄지는 않았고, 그대로인 일도 책에 적었습니다.</p>
+  <p class="hook" id="heroHook" hidden>“완료”라고 뜨던 일이 3주 동안 아무것도 안 하고 있었습니다. 그걸 찾아 고친 기록입니다.</p>
   <div class="cta">
     <a class="btn primary" id="heroTest" data-test href="test/?from=home">1분 성향 테스트 시작하기</a>
     <a class="btn" id="heroFree" href="#free">무료 맛보기판 신청하기</a>
     <a class="wait" id="heroBuy" href="#buy">전체본 4,900원 · 12월 22일 출간</a>
   </div>
+  <p class="price" id="heroPrice" hidden>정가 <s>4,900원</s> → 출간 기념 4,410원 · 1월 4일까지</p>
 </header>
 
 <section class="quiz" id="test">
@@ -113,6 +115,12 @@
   <details><summary>어떤 기기에서 읽나요?</summary><p>PDF는 휴대폰과 컴퓨터에서, EPUB은 전자책 앱에서 읽을 수 있습니다.</p></details>
   <details><summary>8시간이 2시간이 됐다는 숫자는 어디서 나왔나요?</summary><p>매일 반복하는 일 아홉 가지를 한 사이트에 모은 뒤, 담당자에게 일이 얼마나 걸리는지 전과 후로 물어 적은 값입니다. 10-01 장에 적어 두었습니다. 모든 일이 이만큼 줄지는 않았고, 시간이 거의 그대로인 일도 그 장에 적었습니다.</p></details>
 </section>
+
+<section class="buyend" id="buyEnd" hidden>
+  <h2>이어서 읽어 보고 싶으시다면</h2>
+  <a class="btn primary" id="endBuy" href="#buy">전체본 사기</a>
+  <p class="price" id="endPrice"></p>
+</section>
 </main>
 
 <footer>
@@ -156,7 +164,15 @@
       var bu = d.stores.upaper && safe(d.stores.upaper) ? box.querySelector("a").href : "#buy";   // 구매를 맨 앞 큰 버튼으로(12-21 사장님 "이걸 팔아야지")
       hb.href = bu; hb.rel = "noopener"; hb.className = "btn primary";
       var hf2 = document.getElementById("heroFree"), ht2 = document.getElementById("heroTest");
-      hf2.className = "btn"; hf2.textContent = "앞부분 무료로 먼저 읽기"; ht2.className = "btn"; hb.parentNode.insertBefore(hb, hb.parentNode.firstChild);
+      hf2.className = "btn"; hf2.textContent = "앞부분 무료로 먼저 읽기"; ht2.style.display = "none"; hb.parentNode.insertBefore(hb, hb.parentNode.firstChild);   // 첫 화면 버튼 2개(고르기 부담, 판매심리_근거.md)
+      var warm = /^(friend|p\d+|c_)/.test(from);   // 지인·크리에이터로 온 사람은 바로 구매, 처음 온 사람은 이야기 한 줄 먼저
+      document.getElementById("heroHook").hidden = warm;
+      var onSale = window.BOOK_SALE && d.stores.upaper && safe(d.stores.upaper);
+      document.getElementById("heroPrice").hidden = !onSale;
+      var eb = document.getElementById("endBuy"); eb.href = bu; eb.rel = "noopener";
+      eb.textContent = onSale ? "4,410원에 사기 · 1/4까지" : "전체본 사기 · 4,900원";
+      document.getElementById("endPrice").innerHTML = onSale ? "정가 <s>4,900원</s> → 출간 기념 4,410원 · 1월 4일까지" : "";
+      document.getElementById("buyEnd").hidden = false;
     }
     else if (n) { document.getElementById("buyTitle").textContent = "책+규칙 묶음 10,000원"; document.getElementById("buyPrice").textContent = "지금은 크몽에서 책과 규칙 파일을 묶어 10,000원에 팝니다."; soon.textContent = "책만 따로 사시려면 조금 기다려 주세요. 정가 4,900원이고, 판매처는 준비하고 있습니다."; hb.textContent = "책+규칙 묶음 10,000원"; }
     else if (m) { soon.textContent = "전체본 판매처는 준비하고 있습니다. 맛보기판은 지금 신청하실 수 있어요."; hb.textContent = "전체본은 준비 중"; }

@@ -116,3 +116,6 @@ details[open]>summary::after{content:"\2212"}
 .mailok .btn{display:block;margin:14px 0 5px}
 .mdirect{color:#8e3826;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #freeBox{margin:0 0 30px}
+.hook{font-size:17px;font-weight:700;line-height:1.55;margin:4px auto 14px;max-width:520px;color:#8e3826}
+.price{font-size:14px;margin:10px auto 0;color:#555;text-align:center}.price s{color:#999}
+.buyend{text-align:center}.buyend .btn{max-width:520px;margin:12px auto 0}
