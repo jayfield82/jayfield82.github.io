@@ -145,14 +145,18 @@
       if (from) { try { var x = new URL(u); x.searchParams.set("from", from); u = x.toString(); } catch (e) {} }
       var a = document.createElement("a");
       a.className = "btn"; a.href = u; a.textContent = k === "kmong" ? "크몽에서 책+규칙 묶음 보기 (10,000원)" : NAMES[k] + "에서 보기";
-      a.rel = "noopener"; a.addEventListener("click", function () { gtag("event", "buy_click", {store: k, src: from, transport_type: "beacon"}); }); box.appendChild(a); n++;
+      a.rel = "noopener"; box.appendChild(a); n++;
     });
     var soon = document.getElementById("soon"), hb = document.getElementById("heroBuy"), single = Object.keys(NAMES).some(function (k) { return k !== "kmong" && d.stores && d.stores[k] && safe(d.stores[k]); });
     if (n) box.hidden = false;
     if (n) hb.className = "btn";
     if (single) {
-      soon.hidden = true; hb.textContent = "전체본 4,900원";
-      if (window.BOOK_SALE && d.stores.upaper && safe(d.stores.upaper)) sale("1월 4일까지 유페이퍼에서 사실 때 가격이에요. 그 뒤에는 정가 4,900원입니다.", "전체본 4,410원 · 1월 4일까지");
+      soon.hidden = true; hb.textContent = "전체본 사기 · 4,900원";
+      if (window.BOOK_SALE && d.stores.upaper && safe(d.stores.upaper)) sale("1월 4일까지 유페이퍼에서 사실 때 가격이에요. 그 뒤에는 정가 4,900원입니다.", "4,410원에 사기 · 1/4까지");
+      var bu = d.stores.upaper && safe(d.stores.upaper) ? box.querySelector("a").href : "#buy";   // 구매를 맨 앞 큰 버튼으로(12-21 사장님 "이걸 팔아야지")
+      hb.href = bu; hb.rel = "noopener"; hb.className = "btn primary";
+      var hf2 = document.getElementById("heroFree"), ht2 = document.getElementById("heroTest");
+      hf2.className = "btn"; hf2.textContent = "앞부분 무료로 먼저 읽기"; ht2.className = "btn"; hb.parentNode.insertBefore(hb, hb.parentNode.firstChild);
     }
     else if (n) { document.getElementById("buyTitle").textContent = "책+규칙 묶음 10,000원"; document.getElementById("buyPrice").textContent = "지금은 크몽에서 책과 규칙 파일을 묶어 10,000원에 팝니다."; soon.textContent = "책만 따로 사시려면 조금 기다려 주세요. 정가 4,900원이고, 판매처는 준비하고 있습니다."; hb.textContent = "책+규칙 묶음 10,000원"; }
     else if (m) { soon.textContent = "전체본 판매처는 준비하고 있습니다. 맛보기판은 지금 신청하실 수 있어요."; hb.textContent = "전체본은 준비 중"; }
