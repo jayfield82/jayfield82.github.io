@@ -17,7 +17,7 @@ h2{font-size:22px;margin:0 0 14px}
 .points li{margin-bottom:14px}
 .toc{list-style:none;padding:0;margin:0}
 .toc li{padding:9px 0;border-bottom:1px dashed #ddd5c6;font-size:15.5px}
-.toc span{display:inline-block;min-width:4.6em;color:#8a7f6d;font-size:13px;font-weight:600}
+.toc span{display:inline-block;min-width:4.6em;color:#665c4d;font-size:13px;font-weight:600}
 .band{background:#efe8da;margin:0 -20px;padding:36px 20px}
 .note{font-size:14px;color:#5a5348;margin-top:14px}
 .stores{display:grid;gap:10px;max-width:360px}
@@ -30,7 +30,7 @@ summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0;font-size:15.5px;color:#3d382f}
 footer{text-align:center;padding:30px 20px 50px;font-size:15px}
 footer a{color:#1d1d1f}
-.small{font-size:12px;color:#8a7f6d}
+.small{font-size:12px;color:#665c4d}
 @media(min-width:760px){
 .hero{padding:56px 20px 56px}.cover{width:300px}h1{font-size:42px}.sub{font-size:19px}
 .cta{flex-direction:row;max-width:520px}.cta .btn{flex:1}
@@ -73,7 +73,7 @@ main h2{font-family:"Nanum Myeongjo","AppleMyungjo",serif;font-size:25px;line-he
 .vs div+div{border-left:1px solid #2a2420;padding:20px 0 20px 14px}
 .vs img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 14px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .vs b{font-family:"Nanum Myeongjo","AppleMyungjo",serif;font-size:19px}
-.index .toc span{font-size:13px;color:#8a7f6d}
+.index .toc span{font-size:13px;color:#665c4d}
 .index .toc li{font-size:17px;padding:12px 0}
 .who{background:#2a2420;color:#f3e6cf;margin:0 -20px;padding:40px 20px;border:0}
 #buy{border-bottom:0}
@@ -117,5 +117,15 @@ details[open]>summary::after{content:"\2212"}
 .mdirect{color:#8e3826;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #freeBox{margin:0 0 30px}
 .hook{font-size:17px;font-weight:700;line-height:1.55;margin:4px auto 14px;max-width:520px;color:#8e3826}
-.price{font-size:14px;margin:10px auto 0;color:#555;text-align:center}.price s{color:#999}
+.price{font-size:14px;margin:10px auto 0;color:#555;text-align:center}.price s{color:#6b6358}
 .buyend{text-align:center}.buyend .btn{max-width:520px;margin:12px auto 0}
+
+/* 12-26 가입 안내 · 무료 글 목록 */
+.join{font-size:15px;line-height:1.6;color:#4a443b;margin:10px auto 0;max-width:520px}
+.hero .join,.buyend .join{text-align:center}
+.mailbox .ms{margin:-4px 0 12px;font-size:16px;color:#4a443b}
+.reads a{position:relative;display:block;min-height:56px;padding:15px 40px 15px 0;border-top:1px solid #d9c6a3;color:#8e3826;font-weight:700;font-size:17px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.reads a:last-child{border-bottom:1px solid #d9c6a3}
+.reads a::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:3px solid currentColor;border-top:3px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.reads a:focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}
+#buyJoin{margin-left:0;margin-right:0}

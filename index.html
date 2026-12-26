@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1226">
 </head>
 <body>
 <header class="hero">
@@ -30,6 +30,7 @@
     <a class="wait" id="heroBuy" href="#buy">전체본 4,900원 · 12월 22일 출간</a>
   </div>
   <p class="price" id="heroPrice" hidden>정가 <s>4,900원</s> → 출간 기념 4,410원 · 1월 4일까지</p>
+  <p class="join" id="heroJoin" hidden>유페이퍼에서 팔아요. 처음이면 회원가입이 필요해요.</p>
 </header>
 
 <section class="quiz" id="test">
@@ -97,6 +98,7 @@
   <h2 id="buyTitle">전체본 4,900원</h2>
   <p id="buyPrice">정가 4,900원입니다. 할인은 판매처마다 다를 수 있습니다.</p>
   <div id="stores" class="stores" hidden></div>
+  <p class="join" id="buyJoin" hidden>유페이퍼가 처음이면 회원가입을 한 뒤 살 수 있어요.</p>
   <p id="soon" class="soon">12월 22일에 나옵니다. 그날 이 자리에 판매처 버튼이 생깁니다.</p>
 </section>
 
@@ -106,6 +108,13 @@
     <img src="profile.png" alt="제이필드 프로필" width="96" height="96">
     <p><b>제이필드.</b> 제조·서비스 회사의 현업 담당자입니다. 개발자가 아니고, 직접 설계하고 운영하는 AI 업무 시스템으로 매일 반복하는 일을 줄여 왔습니다. 그 1년을 이 책에 적었습니다.</p>
   </div>
+</section>
+
+<section class="reads">
+  <h2>무료로 읽는 글</h2>
+  <a href="notes/7/">회사 자료, AI에 넣어도 될까? 팀에서 쓰는 규칙 한 장</a>
+  <a href="notes/6/">모두콘 2026 정리: 회사원이 고른 2027 AI 키워드 10</a>
+  <a href="notes/2/">출근하니 폴더가 비어 있었다</a>
 </section>
 
 <section>
@@ -120,6 +129,7 @@
   <h2>이어서 읽어 보고 싶으시다면</h2>
   <a class="btn primary" id="endBuy" href="#buy">전체본 사기</a>
   <p class="price" id="endPrice"></p>
+  <p class="join">유페이퍼가 처음이면 회원가입을 한 뒤 살 수 있어요.</p>
 </section>
 </main>
 
@@ -129,7 +139,7 @@
   <p class="small">&copy; 2026 제이필드</p>
 </footer>
 
-<script src="free.js"></script>
+<script src="free.js?v=1226"></script>
 <script>
 (function () {
   var NAMES = {upaper:"유페이퍼", kyobo:"교보문고", aladin:"알라딘", yes24:"예스24", ridi:"리디", kmong:"크몽", googleplay:"구글 플레이 북스"};
@@ -139,6 +149,12 @@
   if (from) document.querySelectorAll("a[data-test]").forEach(function (a) { a.href = "test/?from=" + from; });
   function sale(t, h) { document.getElementById("buyTitle").textContent = "전체본 4,410원"; document.getElementById("buyPrice").textContent = t; document.getElementById("heroBuy").textContent = h; }
   freeForm(document.getElementById("freeBox"), function () { return from; });
+  // 판매처 단추를 누른 횟수(어느 판매처·어느 자리·어디서 온 사람인지). 개인 정보는 보내지 않는다. 지우면 산 사람이 어디서 왔는지 모른다(12-21에 한 번 빠졌음)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var m = /^(?:[^.]+\.)*(upaper|kmong|kyobobook|aladin|yes24|ridibooks|google|gumroad)\.(?:kr|com|co\.kr)$/.exec(a.hostname); if (!m) return;
+    if (typeof gtag === "function") gtag("event", "buy_click", {store: m[1], src: from || "none", place: a.id || (a.closest("#stores") ? "stores" : "text"), transport_type: "beacon"});
+  });
   fetch("links.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
     if (!window.BOOK_OPEN) d.stores = {};   // 12월 22일 08시 전에는 판매처를 열지 않는다
     var m = window.BOOK_OPEN;
@@ -169,6 +185,7 @@
       document.getElementById("heroHook").hidden = warm;
       var onSale = window.BOOK_SALE && d.stores.upaper && safe(d.stores.upaper);
       document.getElementById("heroPrice").hidden = !onSale;
+      if (d.stores.upaper && safe(d.stores.upaper)) ["heroJoin", "buyJoin"].forEach(function (i) { document.getElementById(i).hidden = false; });
       var eb = document.getElementById("endBuy"); eb.href = bu; eb.rel = "noopener";
       eb.textContent = onSale ? "4,410원에 사기 · 1/4까지" : "전체본 사기 · 4,900원";
       document.getElementById("endPrice").innerHTML = onSale ? "정가 <s>4,900원</s> → 출간 기념 4,410원 · 1월 4일까지" : "";

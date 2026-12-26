@@ -11,13 +11,14 @@
     var open = isOpen();
     box.innerHTML =
       '<form class="mailbox" novalidate>' +
-      '<label class="ml" for="fm-mail">' + (open ? "이메일을 적어 주시면 바로 보내 드려요" : "지금 신청하시면 12월 22일에 보내 드려요") + '</label>' +
+      '<label class="ml" for="fm-mail">' + (open ? "흐름 열 가지와 첫 장면, 무료로 먼저 읽어 보세요" : "지금 신청하시면 12월 22일에 보내 드려요") + '</label>' +
+      (open ? '<p class="ms">이메일을 적어 주시면 PDF와 EPUB을 보내 드려요.</p>' : '') +
       '<input id="fm-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="이메일 주소">' +
       '<label class="ck"><input id="fm-ok" type="checkbox"><span>이메일 수집·이용에 동의해요 (필수)</span></label>' +
       '<p class="mn">무료판을 보내 드리는 데만 쓰고 2027년 1월 31일에 지워요. 구글 설문지에 저장돼요. 동의하지 않으셔도 되지만, 그러면 무료판을 보내 드릴 수 없어요.</p>' +
       '<label class="ck"><input id="fm-news" type="checkbox"><span>다음 책과 할인 소식도 받을게요 (선택, 광고 수신 동의)</span></label>' +
       '<p class="mn">고르시면 그만 받겠다고 하실 때까지 이메일을 보관해요.</p>' +
-      '<button class="btn primary" type="submit">' + (open ? "무료판 받기" : "22일에 무료판 받기") + '</button>' +
+      '<button class="btn primary" type="submit">' + (open ? "무료 맛보기 받기" : "22일에 무료판 받기") + '</button>' +
       '<p class="me" role="alert"></p></form>';
     var f = box.firstChild, q = function (s) { return f.querySelector(s); }, mail = q("#fm-mail"), err = q(".me"), btn = q("button");
     function direct() {   // 구글이 거절해도 이 화면은 알 수 없어서, 설문지에서 직접 신청하는 길을 둔다
