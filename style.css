@@ -129,3 +129,17 @@ details[open]>summary::after{content:"\2212"}
 .reads a::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:3px solid currentColor;border-top:3px solid currentColor;transform:translateY(-50%) rotate(45deg)}
 .reads a:focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}
 #buyJoin{margin-left:0;margin-right:0}
+
+/* 전과 후 (12-29) */
+.ba dl{margin:26px 0 22px;border-top:1px solid currentColor}
+.ba dl>div{padding:18px 0;border-bottom:1px solid rgba(60,45,35,.22)}
+.ba dt{font-weight:700;margin-bottom:8px}
+.ba dt span{font-weight:400;font-size:.82em;opacity:.62;margin-left:6px}
+.ba dd{margin:0;line-height:1.55;padding-left:1.7em;text-indent:-1.7em}
+.ba .was{opacity:.66}
+.ba .was::before{content:"전 ";font-size:.9em;margin-right:6px}
+.ba .now{font-weight:700;color:#a8482c}
+.ba .now::before{content:"후 ";font-size:.9em;margin-right:6px;font-weight:400}
+.bawrap{max-width:640px;margin:0 auto;padding:0 20px}
+.bawrap .ba{border-bottom:0}
+.ba h2{font-family:"Nanum Myeongjo","AppleMyungjo",serif;font-size:25px;line-height:1.4}

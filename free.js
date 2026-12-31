@@ -12,7 +12,7 @@
     box.innerHTML =
       '<form class="mailbox" novalidate>' +
       '<label class="ml" for="fm-mail">' + (open ? "흐름 열 가지와 첫 장면, 무료로 먼저 읽어 보세요" : "지금 신청하시면 12월 22일에 보내 드려요") + '</label>' +
-      (open ? '<p class="ms">이메일을 적어 주시면 PDF와 EPUB을 보내 드려요.</p>' : '') +
+      (open ? '<p class="ms">신청하시면 이 자리에서 바로 받고, 메일로도 보내 드려요. PDF와 EPUB 두 가지예요.</p>' : '') +
       '<input id="fm-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="이메일 주소">' +
       '<label class="ck"><input id="fm-ok" type="checkbox"><span>이메일 수집·이용에 동의해요 (필수)</span></label>' +
       '<p class="mn">무료판을 보내 드리는 데만 쓰고 2027년 1월 31일에 지워요. 구글 설문지에 저장돼요. 동의하지 않으셔도 되지만, 그러면 무료판을 보내 드릴 수 없어요.</p>' +

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLDQR4YLBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PLDQR4YLBD');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var q=new URLSearchParams(location.search),f=q.get('from')||'';if(/^[\w-]{1,30}$/.test(f)&&!q.has('utm_source')&&document.referrer.indexOf(location.origin)){q.set('utm_source',f);q.set('utm_medium','link');try{history.replaceState(null,'',location.pathname+'?'+q+location.hash)}catch(e){}}})();gtag('js',new Date());gtag('config','G-PLDQR4YLBD');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027년의 일, 미리 해 봤습니다 | 비개발자 회사원의 클로드 코드 업무 자동화 기록</title>
 <meta name="description" content="개발자가 아닌 회사원이 클로드 코드를 비롯한 AI에 1년 동안 반복 업무를 맡긴 기록입니다. 하루 8시간쯤 걸리던 일이 2시간 남짓이 된 과정과 실패한 날까지 담았습니다. 12월 22일부터 무료 맛보기판을 받을 수 있습니다.">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=1226">
+<link rel="stylesheet" href="style.css?v=1229">
 </head>
 <body>
 <header class="hero">
@@ -32,6 +32,17 @@
   <p class="price" id="heroPrice" hidden>정가 <s>4,900원</s> → 출간 기념 4,410원 · 1월 4일까지</p>
   <p class="join" id="heroJoin" hidden>유페이퍼에서 팔아요. 처음이면 회원가입이 필요해요.</p>
 </header>
+
+<div class="bawrap"><section class="ba">
+  <h2>책에 적은 전과 후</h2>
+  <p>엑셀과 메신저를 오가며 일하는, 개발자 아닌 회사원을 생각하며 썼습니다.</p>
+  <dl>
+    <div><dt>매달 보고서 만들기 <span>9-1</span></dt><dd class="was">지난달 것을 복사해 숫자를 손으로 바꿈</dd><dd class="now">본문·요약·첨부를 한 번에, 숫자 대조까지</dd></div>
+    <div><dt>급한 주문 하나 처리하기 <span>10-1</span></dt><dd class="was">약 1시간</dd><dd class="now">약 15분</dd></div>
+    <div><dt>아침마다 자료 내려받기 <span>6-1</span></dt><dd class="was">접속해서 하나씩 받음</dd><dd class="now">출근 전에 자동으로 받아 둠</dd></div>
+  </dl>
+  <p class="note">주문 처리 시간은 담당자에게 물어 적은 값이에요. 맨 위의 ‘아홉 가지’는 10-1에 나오는 매일 업무의 수예요. 책에는 직접 해 본 일 13가지가 있어요.</p>
+</section></div>
 
 <section class="quiz" id="test">
   <div class="quiz-in">
@@ -139,7 +150,7 @@
   <p class="small">&copy; 2026 제이필드</p>
 </footer>
 
-<script src="free.js?v=1226"></script>
+<script src="free.js?v=1229"></script>
 <script>
 (function () {
   var NAMES = {upaper:"유페이퍼", kyobo:"교보문고", aladin:"알라딘", yes24:"예스24", ridi:"리디", kmong:"크몽", googleplay:"구글 플레이 북스"};
