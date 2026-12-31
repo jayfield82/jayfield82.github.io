@@ -51,7 +51,7 @@ p{margin:0 0 10px}
 .cover h1{font-size:46px;line-height:1.08;margin:0 0 4px;font-weight:900;letter-spacing:-.035em}
 .cover .side{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
 .cover .side p{font-family:var(--serif);font-size:15px;line-height:1.55;margin:0;text-align:right;flex:none}
-.fan{position:relative;max-width:380px;margin:4px auto 0;height:356px;line-height:0}
+.fan{position:relative;max-width:292px;margin:0 auto;height:272px;line-height:0}
 .fan img{position:absolute;top:18px;width:46%;height:auto;aspect-ratio:9/16;background:var(--paper);box-shadow:5px 7px 0 rgba(20,16,14,.35)}
 #fanL{left:2%;transform:rotate(-8deg);top:34px}
 #fanR{right:2%;transform:rotate(7deg);top:30px}
@@ -79,12 +79,12 @@ p{margin:0 0 10px}
 #qcount{font-family:var(--serif);font-size:16px;color:var(--ink)}
 .bar{height:3px;background:rgba(42,36,32,.15);overflow:hidden;margin:2px 0 0}
 .bar i{display:block;height:100%;background:var(--terra);width:0;transition:width .25s}
-.qtitle{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.qtitle{margin:12px 0 8px;display:flex;align-items:baseline;gap:10px}
 .qtitle .n{font-family:var(--serif);color:var(--terra);font-size:15px}
 .qtitle .t{font-size:24px;font-weight:900;letter-spacing:-.03em}
 .qpic{margin:0 -20px;background:var(--terra);padding:14px 20px 16px;line-height:0}
-.qpic img{display:block;width:72%;max-width:330px;height:auto;margin:0 auto;aspect-ratio:3/2;background:var(--paper);clip-path:polygon(0 1%,8% 0,22% 1.2%,40% .2%,61% 1%,79% 0,100% 1.4%,99.4% 30%,100% 62%,99.2% 100%,77% 99%,55% 100%,33% 98.8%,12% 100%,0 99%,.8% 70%,0 38%)}
-.scene{font-family:var(--serif);font-size:20px;line-height:1.65;margin:0 0 4px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.qpic img{display:block;width:42%;max-width:240px;height:auto;margin:0 auto;aspect-ratio:3/2;background:var(--paper);clip-path:polygon(0 1%,8% 0,22% 1.2%,40% .2%,61% 1%,79% 0,100% 1.4%,99.4% 30%,100% 62%,99.2% 100%,77% 99%,55% 100%,33% 98.8%,12% 100%,0 99%,.8% 70%,0 38%)}
+.scene{font-family:var(--serif);font-size:20px;line-height:1.65;margin:0 0 4px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .ask{font-size:17px;font-weight:800;margin:16px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .ask .small{font-weight:400;font-family:var(--serif)}
 .opts{display:grid;gap:0;border-top:1.5px solid var(--ink)}
@@ -164,7 +164,7 @@ p{margin:0 0 10px}
 .pair em{font-style:normal;font-size:12.5px;color:var(--mute);font-weight:700;display:block}
 .pair span{font-family:var(--serif);font-size:15px;color:#4a3f35}
 .calm{margin:0 0 8px;font-size:16px}
-.case{font-family:var(--serif);font-size:14px;color:var(--mute);margin:0}
+.case{font-size:16px;font-weight:700;color:var(--ink);margin:0}
 .reads h3{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--terra);margin:24px 0 4px}
 .read{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:18px}
 .read .no{font-family:var(--serif);color:var(--terra);font-weight:400;font-size:14px;line-height:2}
@@ -194,8 +194,8 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
       <img id="fanL" alt="" width="1080" height="1920"><img id="fanR" alt="" width="1080" height="1920"><img id="sampleImg" alt="결과 카드 예시: 바로 묻는 소통왕" width="1080" height="1920">
     </figure>
   </div>
+  <button class="btn primary" style="margin-top:18px" id="startBtn2" type="button">테스트 시작하기</button>
   <p class="lead"><b>회의록·메일·엑셀 장면 8개.</b> “나라면?” 하고 고르면 1분이면 끝.<span class="serif">테스트는 이름·연락처 없이 해요.</span></p>
-  <button class="btn primary" id="startBtn2" type="button">테스트 시작하기</button>
   <a class="booklink" id="bookLink" href="https://jayfield82.github.io/?from=test_start"><img src="../cover.jpg" alt="" width="562" height="900"><span><i>이 테스트를 만든 사람이 쓴 책</i><b>2027년의 일, 미리 해 봤습니다</b><u>책 소개 보기</u></span></a>
   <div class="sample">
     <p><b>끝나면 이런 카드를 받아요</b>내 일 스타일 + 찰떡 동료. 단톡에 “나 ○○래, 너는?” 던지고 우리 팀 유형 맞춰 보기.</p>
@@ -232,20 +232,20 @@ noscript p{background:var(--paper-l);border:1px solid var(--ink);padding:12px}
   </div>
   <p class="small" id="saveHint">저장이 안 되면 카드를 꾹 눌러 “사진에 추가”(아이폰)·“이미지 저장”(안드로이드)을 고르세요.</p>
 
-  <div class="book">
-    <div class="bk"><img src="../cover.jpg" alt="『2027년의 일, 미리 해 봤습니다』 표지" width="562" height="900">
-      <div><p class="bl">이 테스트를 만든 사람이 쓴 책</p><p class="bt">2027년의 일,<br>미리 해 봤습니다</p><p class="bd">개발자 아닌 회사원이 AI와 일한 1년</p></div></div>
-    <div class="reads"><h3>내 유형은 무료판에서 이 두 편부터</h3><div id="reads"></div></div>
-    <div id="freeBox"></div>
-    <a class="wait" id="buyLink" href="#" rel="noopener">전체본 4,900원 · 12월 22일 출간</a>
-  </div>
-
   <div class="detail" id="tbox">
     <h2 id="tname" class="sr"></h2>
     <div class="more"><div><p class="lab">카드에 다 못 쓴 이야기</p><p id="tbody"></p></div><img id="tpic" alt="" width="1080" height="720"></div>
     <div class="sec"><h3>강점</h3><div><p id="tgood"></p></div></div>
     <div class="sec"><h3>동료</h3><div class="pair" id="tpair"></div></div>
     <div class="sec"><h3>AI 쓸 때<br>딱 하나</h3><div><p class="calm" id="tcare"></p><p class="case" id="tcase"></p><p class="small" style="margin:6px 0 0">팀원에게 전해도 좋아요</p></div></div>
+  </div>
+
+  <div class="book">
+    <div class="bk"><img src="../cover.jpg" alt="『2027년의 일, 미리 해 봤습니다』 표지" width="562" height="900">
+      <div><p class="bl">이 테스트를 만든 사람이 쓴 책</p><p class="bt">2027년의 일,<br>미리 해 봤습니다</p><p class="bd">개발자 아닌 회사원이 AI와 일한 1년</p></div></div>
+    <div class="reads"><h3>내 유형은 무료판에서 이 두 편부터</h3><div id="reads"></div></div>
+    <div id="freeBox"></div>
+    <a class="wait" id="buyLink" href="#" rel="noopener">전체본 4,900원 · 12월 22일 출간</a>
   </div>
 
   <div class="stack" style="margin-top:16px">
@@ -380,6 +380,8 @@ KEYS.forEach(function(k, n){
 
 /* ===== 상태 (이 창 안에서만 산다. 저장·전송 없음) ===== */
 var st = {i:0, ans:[], type:null, blobUrl:null, blob:null, lock:false};
+// 처음 온 곳을 지우지 않고 테스트 결과를 뒤에 붙인다: thr_1226 → thr_1226-t_F (소개 페이지는 30자까지만 받는다)
+function srcTag(t){ return (from ? from.slice(0, 27 - String(t).length) + "-t_" : "test_") + t; }
 var from = (function () {
   var f = new URLSearchParams(location.search).get("from") || "";
   return /^[A-Za-z0-9_\-]{1,30}$/.test(f) ? f : "";
@@ -396,7 +398,7 @@ if (GA_ON) {
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.gaId; document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ window.dataLayer.push(arguments); };
-  window.gtag("js", new Date()); window.gtag("config", CONFIG.gaId);
+  (function(){var q=new URLSearchParams(location.search),f=q.get('from')||'';if(/^[\w-]{1,30}$/.test(f)&&!q.has('utm_source')&&document.referrer.indexOf(location.origin)){q.set('utm_source',f);q.set('utm_medium','link');try{history.replaceState(null,'',location.pathname+'?'+q+location.hash)}catch(e){}}})();window.gtag("js", new Date()); window.gtag("config", CONFIG.gaId);
 }
 function track(name, extra){
   if (!GA_ON || !window.gtag) return;
@@ -491,8 +493,8 @@ function renderResult(){
     var kw = KW[n].split(" — "), tx = el("div","", kw[0]); tx.appendChild(el("span","", kw[1] || "")); d.appendChild(tx);
     r.appendChild(d);
   });
-  freeForm($("freeBox"), function(){ return "test_" + st.type; });
-  $("buyLink").href = CONFIG.introUrl + "?from=test_" + st.type + "#buy";
+  freeForm($("freeBox"), function(){ return srcTag(st.type); });
+  $("buyLink").href = CONFIG.introUrl + "?from=" + srcTag(st.type) + "#buy";
   paintCard();
 }
 function paintCard(){
@@ -775,6 +777,7 @@ $("teamBtn").addEventListener("click", function(){
   copyText(teamText() + " " + testUrl()).then(function(){ toast("팀 단톡용 문구를 복사했어요"); }, function(){ toast("복사가 안 돼요. 이미지를 저장해 보내 주세요"); });
 });
 $("buyLink").addEventListener("click", function(){ track("click_buy", {type: st.type}); });
+if (from) $("bookLink").href = CONFIG.introUrl + "?from=" + srcTag("start");
 $("bookLink").addEventListener("click", function(){ track("click_book"); });
 
 /* 카카오톡 안에서 연 화면은 파일 저장·공유창이 막히는 경우가 있어 안내를 덧붙인다 */
